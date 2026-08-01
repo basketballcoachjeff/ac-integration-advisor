@@ -1,42 +1,155 @@
-ActiveCampaign Integration Advisor
-  
-  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ActiveCampaign Integration Advisor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; }
+    .card { background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+  </style>
+</head>
+<body class="p-4 md:p-8">
+  <div class="max-w-4xl mx-auto space-y-6">
+    <!-- Header -->
+    <div class="card p-6 border-l-4 border-blue-600">
+      <h1 class="text-2xl font-bold text-gray-900">ActiveCampaign Integration Advisor</h1>
+      <p class="text-gray-600 mt-1">Find the optimal integration pathway for your tech stack in seconds.</p>
+    </div>
 
+    <!-- Affiliate Links Settings Drawer (Toggle) -->
+    <details class="card p-4 text-sm text-gray-600 cursor-pointer">
+      <summary class="font-semibold text-gray-800">⚙️ Configure Your Affiliate Links (Optional)</summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+        <div>
+          <label class="block text-xs font-medium text-gray-600">Zapier Affiliate URL</label>
+          <input type="text" id="affiliateZapier" value="https://zapier.com" class="w-full p-2 border rounded-md text-xs mt-1" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600">Make.com Affiliate URL</label>
+          <input type="text" id="affiliateMake" value="https://make.com" class="w-full p-2 border rounded-md text-xs mt-1" />
+        </div>
+      </div>
+    </details>
 
-  
-    
-    
-      ActiveCampaign Integration Advisor
-      Find the optimal integration pathway for your tech stack in seconds.
-    
+    <!-- Interactive Input Form -->
+    <div class="card p-6 space-y-4">
+      <h2 class="text-lg font-semibold text-gray-800">1. Integration Parameters</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700">App Name or Category</label>
+          <input type="text" id="appName" placeholder="e.g. Shopify, Calendly, Stripe, Forms" class="mt-1 w-full p-2 border rounded-md" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Automation Goal</label>
+          <select id="goal" class="mt-1 w-full p-2 border rounded-md">
+            <option value="lead-sync">Sync New Leads / Contacts</option>
+            <option value="ecommerce">Trigger Emails on Purchase</option>
+            <option value="two-way">Two-Way Contact Sync</option>
+            <option value="custom">Log Custom Event / Webhook</option>
+          </select>
+        </div>
+      </div>
 
-    
-    
-      1. Integration Parameters
-      
-        
-          App Name
-          
-        
-        
-          Automation Goal
-          
-            Sync New Leads / Contacts
-            Trigger Emails on Purchase
-            Two-Way Contact Sync
-            Log Custom Event / Webhook
-          
-        
-      
+      <div class="pt-2">
+        <span class="block text-sm font-medium text-gray-700 mb-2">Key Requirements:</span>
+        <div class="flex flex-wrap gap-4 text-sm text-gray-600">
+          <label class="flex items-center gap-1.5"><input type="checkbox" id="realtime" /> Real-time (<5s delay)</label>
+          <label class="flex items-center gap-1.5"><input type="checkbox" id="twoway" /> Two-Way Sync</label>
+          <label class="flex items-center gap-1.5"><input type="checkbox" id="budget" /> Low / Free Budget Constraint</label>
+        </div>
+      </div>
 
-      
-        Key Requirements:
-        
-           Real-time (<5s)
-           Two-Way Sync
-           Low / Free Budget
-        
-      
-
-      
+      <button onclick="evaluateIntegration()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-md transition">
         Analyze & Rank Integration Routes
+      </button>
+    </div>
+
+    <!-- Output Results Container -->
+    <div id="results" class="hidden space-y-4"></div>
+  </div>
+
+  <script>
+    function evaluateIntegration() {
+      const app = document.getElementById('appName').value.trim() || 'Your Software';
+      const goal = document.getElementById('goal').value;
+      const isRealtime = document.getElementById('realtime').checked;
+      const isTwoWay = document.getElementById('twoway').checked;
+      const zapierUrl = document.getElementById('affiliateZapier').value || 'https://zapier.com';
+      const makeUrl = document.getElementById('affiliateMake').value || 'https://make.com';
+      
+      const resultsDiv = document.getElementById('results');
+
+      let options = [];
+
+      if (isTwoWay) {
+        options.push({
+          rank: 1,
+          title: "Specialized iPaaS (Make.com)",
+          tag: "Recommended for 2-Way Sync",
+          badgeColor: "bg-indigo-100 text-indigo-800",
+          borderColor: "border-indigo-600",
+          desc: `To maintain bi-directional data flow between <strong>${app}</strong> and ActiveCampaign without duplicate loops, Make.com is optimal.`,
+          link: makeUrl,
+          linkText: "Setup on Make.com →",
+          btnColor: "bg-indigo-600 hover:bg-indigo-700"
+        });
+        options.push({
+          rank: 2,
+          title: "Native ActiveCampaign App Marketplace",
+          tag: "Check Availability",
+          badgeColor: "bg-blue-100 text-blue-800",
+          borderColor: "border-blue-600",
+          desc: `Check if <strong>${app}</strong> offers a direct native integration built into ActiveCampaign Apps.`,
+          link: "https://www.activecampaign.com/apps",
+          linkText: "Check Marketplace →",
+          btnColor: "bg-blue-600 hover:bg-blue-700"
+        });
+      } else {
+        options.push({
+          rank: 1,
+          title: isRealtime ? "Webhooks / Zapier Instant Trigger" : "Zapier Integration",
+          tag: "Best Match",
+          badgeColor: "bg-green-100 text-green-800",
+          borderColor: "border-green-600",
+          desc: `Connect <strong>${app}</strong> to ActiveCampaign instantly. Webhook triggers ensure sub-5 second delivery times.`,
+          link: zapierUrl,
+          linkText: "Connect with Zapier →",
+          btnColor: "bg-green-600 hover:bg-green-700"
+        });
+        options.push({
+          rank: 2,
+          title: "Make.com (Cost-Effective Alternative)",
+          tag: "Best for High Volume",
+          badgeColor: "bg-purple-100 text-purple-800",
+          borderColor: "border-purple-600",
+          desc: `If processing thousands of events monthly from <strong>${app}</strong>, Make offers significantly lower per-operation pricing.`,
+          link: makeUrl,
+          linkText: "Try Make.com →",
+          btnColor: "bg-purple-600 hover:bg-purple-700"
+        });
+      }
+
+      let html = `<h2 class="text-lg font-semibold text-gray-800 mt-6">2. Ranked Pathways for ${app}</h2>`;
+      options.forEach(opt => {
+        html += `
+          <div class="card p-6 border-l-4 ${opt.borderColor} space-y-3">
+            <div class="flex justify-between items-start">
+              <h3 class="text-xl font-bold text-gray-900">${opt.rank}. ${opt.title}</h3>
+              <span class="${opt.badgeColor} text-xs px-2.5 py-1 rounded-full font-semibold">${opt.tag}</span>
+            </div>
+            <p class="text-gray-600">${opt.desc}</p>
+            <a href="${opt.link}" target="_blank" rel="noopener" class="inline-block ${opt.btnColor} text-white text-sm px-4 py-2 rounded-md font-medium transition">
+              ${opt.linkText}
+            </a>
+          </div>`;
+      });
+
+      resultsDiv.innerHTML = html;
+      resultsDiv.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
